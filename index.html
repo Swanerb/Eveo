@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Eveo Engineering — electrical, instrumentation, control and power engineering for critical industrial infrastructure.">
+  <title>Eveo Engineering | Powering Industry. Engineering Excellence.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#071018;
+      --ink-2:#0d1720;
+      --panel:#111d27;
+      --muted:#9aa7b1;
+      --white:#f5f7f8;
+      --lime:#b8e51d;
+      --line:rgba(255,255,255,.11);
+      --max:1240px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ink);color:var(--white);font-family:Inter,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(calc(100% - 48px),var(--max));margin:auto}
+    .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);font-weight:700}
+    .btn{display:inline-flex;align-items:center;gap:14px;padding:15px 20px;border:1px solid rgba(255,255,255,.25);font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;transition:.25s}
+    .btn:hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+    .btn.primary{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+    .btn.primary:hover{background:#d0f34d}
+    .arrow{font-size:18px;line-height:0}
+
+    header{position:fixed;z-index:20;top:0;left:0;width:100%;background:linear-gradient(to bottom,rgba(5,12,18,.9),transparent);transition:.3s}
+    header.scrolled{background:rgba(5,12,18,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{height:84px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-family:"Space Grotesk",sans-serif;font-size:37px;font-weight:700;letter-spacing:-.08em}
+    .logo .v{color:var(--lime)}
+    .logo small{display:block;margin-top:-4px;font-family:Inter,sans-serif;font-size:7px;letter-spacing:.48em;font-weight:700;color:#fff;text-align:center}
+    .navlinks{display:flex;gap:28px;align-items:center}
+    .navlinks a{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#dce2e5}
+    .navlinks a:hover{color:var(--lime)}
+    .menu{display:none;border:0;background:none;color:white;font-size:25px}
+
+    .hero{min-height:100svh;position:relative;display:flex;align-items:end;overflow:hidden;background:
+      radial-gradient(circle at 78% 32%,rgba(184,229,29,.12),transparent 25%),
+      linear-gradient(90deg,rgba(4,11,16,.97) 0%,rgba(4,11,16,.78) 46%,rgba(4,11,16,.25) 100%),
+      linear-gradient(135deg,#18252d 0%,#071018 60%,#111d27 100%)}
+    /* Temporary visual treatment until project photography is added */
+    .hero:after{content:"";position:absolute;inset:0;opacity:.28;background:
+      linear-gradient(115deg,transparent 0 48%,rgba(255,255,255,.06) 48.1% 48.3%,transparent 48.4%),
+      repeating-linear-gradient(90deg,transparent 0 110px,rgba(255,255,255,.025) 111px 112px),
+      repeating-linear-gradient(0deg,transparent 0 90px,rgba(255,255,255,.018) 91px 92px)}
+    .hero-content{position:relative;z-index:2;padding:160px 0 86px;max-width:860px}
+    h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(54px,7.4vw,108px);line-height:.91;letter-spacing:-.065em;margin:20px 0 28px;max-width:900px}
+    h1 span{color:var(--lime)}
+    .hero-copy{max-width:650px;color:#c2cbd0;font-size:18px;line-height:1.65}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+    .hero-bottom{position:relative;z-index:2;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;padding:20px 0;color:#c3cbd0;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+    .hero-bottom span{white-space:nowrap}
+
+    section{padding:120px 0}
+    .intro{background:#0b151d}
+    .intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:90px}
+    h2{font-family:"Space Grotesk";font-size:clamp(40px,5vw,70px);line-height:.98;letter-spacing:-.055em;margin:15px 0 0}
+    .lead{font-size:18px;line-height:1.75;color:#b5c0c7;margin:0}
+    .stages{display:grid;grid-template-columns:repeat(5,1fr);margin-top:65px;border-top:1px solid var(--line)}
+    .stage{padding:28px 18px 0 0;border-right:1px solid var(--line);min-height:160px}
+    .stage:last-child{border-right:0;padding-left:18px}
+    .stage:first-child{padding-left:0}
+    .num{font-size:11px;color:var(--lime);letter-spacing:.16em}
+    .stage h3{font-size:16px;margin:22px 0 10px}
+    .stage p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+
+    .sectors{background:#071018}
+    .sector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:55px}
+    .sector{min-height:280px;padding:28px;background:linear-gradient(145deg,#13212b,#0b151d);position:relative;overflow:hidden;border:1px solid var(--line);transition:.3s}
+    .sector:hover{transform:translateY(-5px);border-color:rgba(184,229,29,.5)}
+    .sector:after{content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(184,229,29,.18);border-radius:50%;right:-55px;bottom:-55px}
+    .sector-no{color:var(--lime);font-size:11px;letter-spacing:.18em}
+    .sector h3{font-family:"Space Grotesk";font-size:28px;margin:95px 0 10px;letter-spacing:-.03em}
+    .sector p{color:var(--muted);font-size:13px;line-height:1.55;max-width:330px}
+
+    .capabilities{background:#0b151d}
+    .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:55px}
+    .cap{background:#0b151d;padding:35px;min-height:220px}
+    .cap h3{font-size:18px;margin:50px 0 12px}
+    .cap p{color:var(--muted);font-size:13px;line-height:1.65}
+    .cap-icon{font-size:27px;color:var(--lime)}
+
+    .statement{background:var(--lime);color:var(--ink);padding:90px 0}
+    .statement h2{max-width:1000px}
+    .statement .eyebrow{color:var(--ink);opacity:.65}
+
+    .projects{background:#071018}
+    .project-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:2px;margin-top:55px}
+    .project{min-height:480px;background:linear-gradient(145deg,#23323c,#0d1720);padding:38px;position:relative;display:flex;flex-direction:column;justify-content:end;overflow:hidden}
+    .project.small{min-height:239px}
+    .project:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.85) 100%)}
+    .project>*{position:relative}
+    .project-tag{color:var(--lime);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+    .project h3{font-family:"Space Grotesk";font-size:35px;line-height:1;margin:10px 0}
+    .project p{color:#bac4c9;font-size:13px;max-width:500px}
+    .project-stack{display:grid;gap:2px}
+
+    .contact{background:#0b151d}
+    .contact-grid{display:grid;grid-template-columns:1fr .8fr;gap:90px}
+    .contact h2{max-width:800px}
+    .contact-copy{color:#aeb9c0;line-height:1.7;max-width:600px}
+    .contact-card{border-top:1px solid var(--line);padding-top:22px;margin-top:35px}
+    .contact-card a{font-family:"Space Grotesk";font-size:25px}
+    footer{border-top:1px solid var(--line);padding:30px 0;background:#050b10;color:#7f8b92;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    footer .container{display:flex;justify-content:space-between;gap:20px}
+
+    @media(max-width:900px){
+      .navlinks{display:none}.menu{display:block}
+      .intro-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+      .stages{grid-template-columns:1fr 1fr}
+      .stage{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:25px!important}
+      .sector-grid,.cap-grid{grid-template-columns:1fr 1fr}
+      .project-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .container{width:min(calc(100% - 32px),var(--max))}
+      nav{height:72px}
+      .logo{font-size:31px}
+      .hero-content{padding:130px 0 55px}
+      h1{font-size:56px}
+      .hero-copy{font-size:15px}
+      .hero-bottom{overflow:auto}
+      section{padding:80px 0}
+      .stages,.sector-grid,.cap-grid{grid-template-columns:1fr}
+      .sector{min-height:230px}.sector h3{margin-top:65px}
+      .project{min-height:380px}
+      footer .container{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+<header id="header">
+  <div class="container">
+    <nav>
+      <a class="logo" href="#">e<span class="v">v</span>eo<small>ENGINEERING</small></a>
+      <div class="navlinks">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#sectors">Sectors</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a class="btn primary" href="#contact">Start a project <span class="arrow">↗</span></a>
+      </div>
+      <button class="menu" aria-label="Menu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Electrical · Instrumentation · Control · Power</div>
+        <h1>Engineering the systems that keep <span>industry moving.</span></h1>
+        <p class="hero-copy">Eveo Engineering delivers electrical, instrumentation, control and power solutions for critical industrial infrastructure — from concept and design through construction, commissioning and handover.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#capabilities">Explore capabilities <span class="arrow">↗</span></a>
+          <a class="btn" href="#contact">Talk to engineering <span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <span>South Wales</span><span>UK-wide delivery</span><span>EICA specialists</span><span>End-to-end delivery</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro" id="about">
+    <div class="container">
+      <div class="intro-grid">
+        <div>
+          <div class="eyebrow">01 / Engineering delivery</div>
+          <h2>One engineering partner. Every stage.</h2>
+        </div>
+        <div>
+          <p class="lead">We combine engineering understanding with practical delivery experience to take industrial electrical and control systems from an initial requirement to an operational asset.</p>
+          <p class="lead" style="margin-top:22px">Our approach is built around constructability, commissioning and the real-world demands of operating critical infrastructure.</p>
+        </div>
+      </div>
+      <div class="stages">
+        <div class="stage"><div class="num">01</div><h3>Concept</h3><p>Requirements, surveys, feasibility and project definition.</p></div>
+        <div class="stage"><div class="num">02</div><h3>Design</h3><p>Electrical, EICA, control and system engineering.</p></div>
+        <div class="stage"><div class="num">03</div><h3>Build</h3><p>Installation, integration, testing and construction support.</p></div>
+        <div class="stage"><div class="num">04</div><h3>Commission</h3><p>Testing, energisation, functional verification and optimisation.</p></div>
+        <div class="stage"><div class="num">05</div><h3>Handover</h3><p>Documentation, training, records and operational support.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectors" id="sectors">
+    <div class="container">
+      <div class="eyebrow">02 / Sectors</div>
+      <h2>Built for demanding<br>industrial environments.</h2>
+      <div class="sector-grid">
+        <article class="sector"><div class="sector-no">01</div><h3>Power Generation</h3><p>Electrical systems, generation assets, auxiliary systems, protection and control.</p></article>
+        <article class="sector"><div class="sector-no">02</div><h3>Power Distribution</h3><p>LV, MV and HV infrastructure, switchgear, substations and critical power.</p></article>
+        <article class="sector"><div class="sector-no">03</div><h3>Water & Wastewater</h3><p>EICA delivery for treatment, pumping, process control and infrastructure.</p></article>
+        <article class="sector"><div class="sector-no">04</div><h3>Manufacturing</h3><p>Electrical and automation systems for complex production environments.</p></article>
+        <article class="sector"><div class="sector-no">05</div><h3>Pharmaceutical</h3><p>Controlled, compliant electrical and instrumentation environments.</p></article>
+        <article class="sector"><div class="sector-no">06</div><h3>Data Centres</h3><p>Critical electrical infrastructure where resilience and commissioning matter.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="capabilities" id="capabilities">
+    <div class="container">
+      <div class="eyebrow">03 / Capabilities</div>
+      <h2>Technical capability.<br>Practical delivery.</h2>
+      <div class="cap-grid">
+        <article class="cap"><div class="cap-icon">⌁</div><h3>EICA Engineering</h3><p>Electrical, instrumentation, control and automation engineering for industrial assets and process systems.</p></article>
+        <article class="cap"><div class="cap-icon">ϟ</div><h3>Power Systems</h3><p>LV through HV distribution, switchgear, MCCs, transformers, protection and critical power infrastructure.</p></article>
+        <article class="cap"><div class="cap-icon">◉</div><h3>Control & Automation</h3><p>PLC, SCADA, HMI, telemetry, control panels, I/O and integrated control systems.</p></article>
+        <article class="cap"><div class="cap-icon">＋</div><h3>Installation & Build</h3><p>Containment, cabling, termination, panel and instrument installation with construction-led engineering.</p></article>
+        <article class="cap"><div class="cap-icon">✓</div><h3>Testing & Commissioning</h3><p>FAT, SAT, loop checking, I/O testing, energisation and functional commissioning.</p></article>
+        <article class="cap"><div class="cap-icon">↗</div><h3>Handover & Support</h3><p>As-builts, test records, O&M information, training and operational handover.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="container">
+      <div class="eyebrow">The Eveo approach</div>
+      <h2>Systems aren't finished when they're installed. They're finished when they work.</h2>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="eyebrow">04 / Project experience</div>
+      <h2>Engineering experience<br>that delivers.</h2>
+      <div class="project-grid">
+        <article class="project"><div class="project-tag">Water · EICA · Commissioning</div><h3>Major treatment works upgrade</h3><p>Electrical and control delivery across a complex live operational environment.</p><a class="btn" style="width:max-content;margin-top:18px" href="#">View project ↗</a></article>
+        <div class="project-stack">
+          <article class="project small"><div class="project-tag">Power · Distribution</div><h3>Critical power infrastructure</h3></article>
+          <article class="project small"><div class="project-tag">Manufacturing · Automation</div><h3>Process control upgrade</h3></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="eyebrow">05 / Start a project</div>
+          <h2>Have a complex electrical project?</h2>
+        </div>
+        <div>
+          <p class="contact-copy">Whether you're developing a new facility, upgrading an existing asset or need specialist EICA and commissioning support, talk to the Eveo engineering team.</p>
+          <div class="contact-card">
+            <div class="eyebrow">Email</div>
+            <a href="mailto:hello@eveoengineering.co.uk">hello@eveoengineering.co.uk</a>
+          </div>
+          <div class="contact-card">
+            <div class="eyebrow">Location</div>
+            <p style="color:#c5cdd2">South Wales · UK-wide delivery</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>EVEO ENGINEERING · POWERING INDUSTRY. ENGINEERING EXCELLENCE.</span>
+    <span>South Wales · UK</span>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 30));
+</script>
+</body>
+</html>
